@@ -1,0 +1,78 @@
+{
+    "version": 1,
+    "enemies": [
+        {
+            "id": "EASY_01",
+            "name": "新米レスバラー",
+            "difficulty": "easy",
+            "lp": 3000,
+            "deck": [
+                "M05",
+                "M02",
+                "M06",
+                "M08",
+                "M01",
+                "M07",
+                "M12",
+                "S03",
+                "S01",
+                "S04"
+            ],
+            "aiProfile": {
+                "summonPositionRule": "basic",
+                "spellMaxPerTurn": 1,
+                "setTrapMaxPerTurn": 1
+            },
+            "notes": "耐久寄り＋回復。強罠なし。まずは勝てる想定。"
+        },
+        {
+            "id": "NORMAL_01",
+            "name": "論点マウント中級者",
+            "difficulty": "normal",
+            "lp": 3500,
+            "deck": [
+                "M03",
+                "M01",
+                "M04",
+                "M02",
+                "M11",
+                "M13",
+                "S02",
+                "S04",
+                "S01",
+                "T01"
+            ],
+            "aiProfile": {
+                "summonPositionRule": "defIfHighDefElseAtk",
+                "spellMaxPerTurn": 1,
+                "setTrapMaxPerTurn": 1
+            },
+            "notes": "バフ/デバフ＋T01。ATK差分で押す。"
+        },
+        {
+            "id": "HARD_01",
+            "name": "ソース王（規約厨）",
+            "difficulty": "hard",
+            "lp": 4000,
+            "deck": [
+                "M14",
+                "M04",
+                "M11",
+                "M03",
+                "M10",
+                "M13",
+                "S02",
+                "S04",
+                "T01",
+                "T02"
+            ],
+            "aiProfile": {
+                "summonPositionRule": "defIfHighDefElseAtk",
+                "spellMaxPerTurn": 1,
+                "setTrapMaxPerTurn": 1,
+                "trapPrioritize": true
+            },
+            "notes": "T02で魔法/効果を止める。T01で戦闘も止める。硬い。"
+        }
+    ]
+}

@@ -1,0 +1,213 @@
+/* ========================================
+   Card Styles
+   ======================================== */
+
+/* Card Container */
+.card {
+  width: 120px;
+  height: 168px;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  background: #1a1a2e;
+  border: 2px solid #333;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.card.selected {
+  border-color: #ffd700;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+}
+
+/* Card Art */
+.card-art {
+  width: 100%;
+  height: 70%;
+  object-fit: cover;
+}
+
+/* Card Info */
+.card-info {
+  padding: 4px 6px;
+  background: linear-gradient(to bottom, #1a1a2e, #0f0f1a);
+  height: 30%;
+}
+
+.card-name {
+  font-size: 10px;
+  font-weight: bold;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-stats {
+  font-size: 9px;
+  color: #aaa;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2px;
+}
+
+/* Element Frame Colors */
+.card.element-logic {
+  border-color: #3b82f6;
+}
+
+.card.element-emotion {
+  border-color: #ef4444;
+}
+
+.card.element-sarcasm {
+  border-color: #22c55e;
+}
+
+/* Kind Indicator */
+.card.kind-spell {
+  background: linear-gradient(135deg, #1a3a2e 0%, #0f1f1a 100%);
+}
+
+.card.kind-trap {
+  background: linear-gradient(135deg, #3a1a2e 0%, #1f0f1a 100%);
+}
+
+/* Rarity Badge */
+.rarity-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: bold;
+  z-index: 10;
+}
+
+.rarity-C {
+  background: #666;
+  color: #fff;
+}
+
+.rarity-R {
+  background: linear-gradient(135deg, #60a5fa, #3b82f6);
+  color: #fff;
+}
+
+.rarity-SR {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  color: #000;
+  animation: holo-shine 2s infinite linear;
+}
+
+@keyframes holo-shine {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+  100% {
+    filter: hue-rotate(360deg);
+  }
+}
+
+/* SR Holographic Effect */
+.card.rarity-SR::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  animation: card-shine 3s infinite;
+}
+
+@keyframes card-shine {
+  0% {
+    left: -100%;
+  }
+  50%, 100% {
+    left: 200%;
+  }
+}
+
+/* Position Indicator */
+.position-indicator {
+  position: absolute;
+  bottom: 32%;
+  left: 4px;
+  padding: 2px 4px;
+  border-radius: 2px;
+  font-size: 8px;
+  font-weight: bold;
+}
+
+.position-ATK {
+  background: #ef4444;
+  color: #fff;
+}
+
+.position-DEF {
+  background: #3b82f6;
+  color: #fff;
+}
+
+/* Face Down Card */
+.card.face-down .card-art {
+  filter: brightness(0.3);
+}
+
+.card.face-down::before {
+  content: '?';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 32px;
+  color: #666;
+  z-index: 5;
+}
+
+/* Card Detail View */
+.card-detail {
+  width: 200px;
+  padding: 16px;
+  background: #1a1a2e;
+  border-radius: 12px;
+  border: 2px solid #333;
+}
+
+.card-detail .card-art {
+  width: 100%;
+  height: 200px;
+  border-radius: 8px;
+}
+
+.card-detail .card-name {
+  font-size: 16px;
+  margin-top: 12px;
+}
+
+.card-detail .card-effect {
+  font-size: 12px;
+  color: #aaa;
+  margin-top: 8px;
+  line-height: 1.4;
+}
+
+.card-detail .card-flavor {
+  font-size: 11px;
+  color: #666;
+  font-style: italic;
+  margin-top: 8px;
+}

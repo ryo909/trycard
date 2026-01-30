@@ -1,0 +1,592 @@
+{
+    "version": 2,
+    "schema": {
+        "kind": [
+            "monster",
+            "spell",
+            "trap"
+        ],
+        "element": [
+            "logic",
+            "emotion",
+            "sarcasm"
+        ],
+        "triggers": [
+            "ON_SUMMON",
+            "ON_SPELL_ACTIVATE",
+            "ON_BATTLE_PHASE_START",
+            "ON_ATTACK_DECLARE",
+            "ON_BATTLE_START",
+            "ON_BEING_ATTACKED",
+            "ON_DESTROY_BY_BATTLE",
+            "ON_TAKE_LP_DAMAGE",
+            "ON_OPP_ACTIVATE_SPELL_OR_EFFECT"
+        ],
+        "actions": [
+            "MOD_ATK",
+            "HEAL_LP",
+            "DEAL_LP_DAMAGE",
+            "DRAW",
+            "DISCARD_RANDOM",
+            "NEGATE_ATTACK",
+            "NEGATE_BATTLE",
+            "SET_BATTLE_DAMAGE_ZERO_FOR_PLAYER",
+            "PREVENT_BATTLE_DESTRUCTION_SELF",
+            "NEGATE_ACTIVATION",
+            "SEND_SOURCE_TO_GRAVE"
+        ],
+        "targets": [
+            "SELF",
+            "ALLY_MONSTER",
+            "ENEMY_FACEUP_MONSTER",
+            "ALL_ALLIES",
+            "OPPONENT_LP",
+            "PLAYER"
+        ]
+    },
+    "cards": [
+        {
+            "id": "M01",
+            "kind": "monster",
+            "name": "定義マン",
+            "tribe": "論客",
+            "element": "logic",
+            "rarity": "R",
+            "artUrl": null,
+            "level": 3,
+            "atk": 1400,
+            "def": 1200,
+            "effectText": "このカードが召喚に成功した時、相手フィールドの表向きモンスター1体を選択して発動できる。そのモンスターの攻撃力はターン終了時まで200下がる。",
+            "flavorText": "まず'それ'の定義から合わせようか。",
+            "effects": [
+                {
+                    "trigger": "ON_SUMMON",
+                    "actions": [
+                        {
+                            "type": "MOD_ATK",
+                            "target": "ENEMY_FACEUP_MONSTER",
+                            "amount": -200,
+                            "duration": "END_OF_TURN"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "M02",
+            "kind": "monster",
+            "name": "ソース警察",
+            "tribe": "検証者",
+            "element": "logic",
+            "rarity": "C",
+            "artUrl": null,
+            "level": 2,
+            "atk": 1000,
+            "def": 1600,
+            "effectText": "自分フィールドにこのカード以外の「論理」モンスターが存在する限り、このカードの守備力は200アップする。",
+            "flavorText": "出典を置け。話はそれからだ。",
+            "passives": [
+                {
+                    "condition": {
+                        "existsOtherAllyElement": "logic"
+                    },
+                    "mods": [
+                        {
+                            "stat": "DEF",
+                            "amount": 200
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "M03",
+            "kind": "monster",
+            "name": "論点セッター",
+            "tribe": "裁定者",
+            "element": "logic",
+            "rarity": "R",
+            "artUrl": null,
+            "level": 3,
+            "atk": 1500,
+            "def": 1000,
+            "effectText": "1ターンに1度、自分バトルフェイズ開始時に発動できる。自分フィールドのモンスター1体を選択し、その攻撃力はターン終了時まで200アップする。",
+            "flavorText": "争点は一つ。逃げ道も一つ。",
+            "effects": [
+                {
+                    "trigger": "ON_BATTLE_PHASE_START",
+                    "limitPerTurn": 1,
+                    "actions": [
+                        {
+                            "type": "MOD_ATK",
+                            "target": "ALLY_MONSTER",
+                            "amount": 200,
+                            "duration": "END_OF_TURN"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "M04",
+            "kind": "monster",
+            "name": "データボクサー",
+            "tribe": "分析官",
+            "element": "logic",
+            "rarity": "SR",
+            "artUrl": null,
+            "level": 4,
+            "atk": 1800,
+            "def": 1200,
+            "effectText": "このカードが戦闘で相手モンスターを破壊した時に発動する。相手に200ダメージを与える。",
+            "flavorText": "'体感'はいい。数字はもっといい。",
+            "effects": [
+                {
+                    "trigger": "ON_DESTROY_BY_BATTLE",
+                    "condition": {
+                        "destroyedEnemyByBattle": true
+                    },
+                    "actions": [
+                        {
+                            "type": "DEAL_LP_DAMAGE",
+                            "target": "OPPONENT_LP",
+                            "amount": 200
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "M05",
+            "kind": "monster",
+            "name": "でもさマン",
+            "tribe": "反転屋",
+            "element": "logic",
+            "rarity": "C",
+            "artUrl": null,
+            "level": 2,
+            "atk": 900,
+            "def": 1500,
+            "effectText": "このカードが攻撃対象に選択された時に1度だけ発動できる。その戦闘で自分が受ける戦闘ダメージは0になる。",
+            "flavorText": "例外？ あるよ。今ここに。",
+            "effects": [
+                {
+                    "trigger": "ON_BEING_ATTACKED",
+                    "usesPerBattle": 1,
+                    "actions": [
+                        {
+                            "type": "SET_BATTLE_DAMAGE_ZERO_FOR_PLAYER",
+                            "target": "PLAYER"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "M06",
+            "kind": "monster",
+            "name": "それな使い",
+            "tribe": "代弁者",
+            "element": "emotion",
+            "rarity": "C",
+            "artUrl": null,
+            "level": 2,
+            "atk": 1100,
+            "def": 1300,
+            "effectText": "このカードが召喚に成功した時に発動する。自分のLPを200回復する。",
+            "flavorText": "それ、つらかったよね。",
+            "effects": [
+                {
+                    "trigger": "ON_SUMMON",
+                    "actions": [
+                        {
+                            "type": "HEAL_LP",
+                            "target": "PLAYER",
+                            "amount": 200
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "M07",
+            "kind": "monster",
+            "name": "怒りブースター",
+            "tribe": "正義執行",
+            "element": "emotion",
+            "rarity": "R",
+            "artUrl": null,
+            "level": 3,
+            "atk": 1600,
+            "def": 900,
+            "effectText": "自分がダメージを受けたターン、このカードの攻撃力は300アップする。",
+            "flavorText": "許せない。だから勝つ。",
+            "effects": [
+                {
+                    "trigger": "ON_TAKE_LP_DAMAGE",
+                    "actions": [
+                        {
+                            "type": "MOD_ATK",
+                            "target": "SELF",
+                            "amount": 300,
+                            "duration": "END_OF_TURN"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "M08",
+            "kind": "monster",
+            "name": "しょんぼり盾",
+            "tribe": "被害者面",
+            "element": "emotion",
+            "rarity": "C",
+            "artUrl": null,
+            "level": 2,
+            "atk": 800,
+            "def": 1700,
+            "effectText": "このカードが戦闘で破壊された時に発動できる。自分は1枚ドローする。",
+            "flavorText": "私が悪いって言うの…？",
+            "effects": [
+                {
+                    "trigger": "ON_DESTROY_BY_BATTLE",
+                    "actions": [
+                        {
+                            "type": "DRAW",
+                            "count": 1
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "M09",
+            "kind": "monster",
+            "name": "熱量キャスター",
+            "tribe": "扇動者",
+            "element": "emotion",
+            "rarity": "C",
+            "artUrl": null,
+            "level": 3,
+            "atk": 1300,
+            "def": 1200,
+            "effectText": "自分フィールドに「感情」モンスターが2体以上存在する限り、自分フィールドのモンスターの攻撃力は100アップする。",
+            "flavorText": "正しさより、温度だ。",
+            "passives": [
+                {
+                    "condition": {
+                        "allyElementCountAtLeast": {
+                            "element": "emotion",
+                            "count": 2
+                        }
+                    },
+                    "mods": [
+                        {
+                            "stat": "ATK_AURA_ALL_ALLIES",
+                            "amount": 100
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "M10",
+            "kind": "monster",
+            "name": "空気コントローラー",
+            "tribe": "場慣れ者",
+            "element": "emotion",
+            "rarity": "SR",
+            "artUrl": null,
+            "level": 4,
+            "atk": 1700,
+            "def": 1400,
+            "effectText": "このカードが召喚に成功した時、相手フィールドの表向きモンスター1体を選択して発動できる。そのモンスターの攻撃力はターン終了時まで100下がる。その後、自分のLPを100回復する。",
+            "flavorText": "今は言うタイミングじゃないね。",
+            "effects": [
+                {
+                    "trigger": "ON_SUMMON",
+                    "actions": [
+                        {
+                            "type": "MOD_ATK",
+                            "target": "ENEMY_FACEUP_MONSTER",
+                            "amount": -100,
+                            "duration": "END_OF_TURN"
+                        },
+                        {
+                            "type": "HEAL_LP",
+                            "target": "PLAYER",
+                            "amount": 100
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "M11",
+            "kind": "monster",
+            "name": "冷笑の格下げ師",
+            "tribe": "冷笑系",
+            "element": "sarcasm",
+            "rarity": "R",
+            "artUrl": null,
+            "level": 3,
+            "atk": 1500,
+            "def": 1100,
+            "effectText": "このカードが攻撃宣言した時、相手フィールドの表向きモンスター1体を選択して発動できる。そのモンスターの攻撃力はターン終了時まで200下がる。",
+            "flavorText": "それ、本気で言ってるの？",
+            "effects": [
+                {
+                    "trigger": "ON_ATTACK_DECLARE",
+                    "actions": [
+                        {
+                            "type": "MOD_ATK",
+                            "target": "ENEMY_FACEUP_MONSTER",
+                            "amount": -200,
+                            "duration": "END_OF_TURN"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "M12",
+            "kind": "monster",
+            "name": "話題逸らしの曲芸師",
+            "tribe": "曲芸師",
+            "element": "sarcasm",
+            "rarity": "R",
+            "artUrl": null,
+            "level": 2,
+            "atk": 1000,
+            "def": 1400,
+            "effectText": "このカードが攻撃対象に選択された時に1度だけ発動できる。その攻撃を無効にする。このカードはその戦闘では破壊されない。",
+            "flavorText": "ところでさ、'別の話'していい？",
+            "effects": [
+                {
+                    "trigger": "ON_BEING_ATTACKED",
+                    "usesPerBattle": 1,
+                    "actions": [
+                        {
+                            "type": "NEGATE_ATTACK"
+                        },
+                        {
+                            "type": "PREVENT_BATTLE_DESTRUCTION_SELF",
+                            "target": "SELF"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "M13",
+            "kind": "monster",
+            "name": "切り抜きマン",
+            "tribe": "切り抜き屋",
+            "element": "sarcasm",
+            "rarity": "C",
+            "artUrl": null,
+            "level": 3,
+            "atk": 1400,
+            "def": 1000,
+            "effectText": "このカードが召喚に成功した時、相手の手札が1枚以上ある場合に発動できる。相手に200ダメージを与える。",
+            "flavorText": "はい、過去ログ。逃げないで？",
+            "effects": [
+                {
+                    "trigger": "ON_SUMMON",
+                    "condition": {
+                        "opponentHandAtLeast": 1
+                    },
+                    "actions": [
+                        {
+                            "type": "DEAL_LP_DAMAGE",
+                            "target": "OPPONENT_LP",
+                            "amount": 200
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "M14",
+            "kind": "monster",
+            "name": "無関心の塩対応者",
+            "tribe": "塩対応",
+            "element": "sarcasm",
+            "rarity": "C",
+            "artUrl": null,
+            "level": 4,
+            "atk": 1900,
+            "def": 800,
+            "effectText": "1ターンに1度、このカードが相手モンスターを攻撃する戦闘開始時に発動できる。その戦闘でこのカードの攻撃力は200アップする。",
+            "flavorText": "別に。興味ないけど。",
+            "effects": [
+                {
+                    "trigger": "ON_BATTLE_START",
+                    "limitPerTurn": 1,
+                    "condition": {
+                        "thisCardIsAttacking": true
+                    },
+                    "actions": [
+                        {
+                            "type": "MOD_ATK",
+                            "target": "SELF",
+                            "amount": 200,
+                            "duration": "END_OF_TURN"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "S01",
+            "kind": "spell",
+            "name": "引用リンク貼り",
+            "subtype": "normal",
+            "rarity": "C",
+            "artUrl": null,
+            "effectText": "発動後、自分は2枚ドローし、その後手札を1枚捨てる。",
+            "flavorText": "'読めばわかる'を、ちゃんと出す。",
+            "effects": [
+                {
+                    "trigger": "ON_SPELL_ACTIVATE",
+                    "actions": [
+                        {
+                            "type": "DRAW",
+                            "count": 2
+                        },
+                        {
+                            "type": "DISCARD_RANDOM",
+                            "count": 1
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "S02",
+            "kind": "spell",
+            "name": "論点ロック",
+            "subtype": "normal",
+            "rarity": "R",
+            "artUrl": null,
+            "effectText": "自分フィールドのモンスター1体を選択して発動できる。そのモンスターの攻撃力はターン終了時まで300アップする。",
+            "flavorText": "議題を決めよう。逃げ場ごと。",
+            "effects": [
+                {
+                    "trigger": "ON_SPELL_ACTIVATE",
+                    "actions": [
+                        {
+                            "type": "MOD_ATK",
+                            "target": "ALLY_MONSTER",
+                            "amount": 300,
+                            "duration": "END_OF_TURN"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "S03",
+            "kind": "spell",
+            "name": "お気持ちブースト",
+            "subtype": "normal",
+            "rarity": "C",
+            "artUrl": null,
+            "effectText": "発動できる。自分のLPを300回復する。その後、自分フィールドの「感情」モンスター1体の攻撃力はターン終了時まで200アップする。",
+            "flavorText": "分かってほしい、って言ってるの。",
+            "effects": [
+                {
+                    "trigger": "ON_SPELL_ACTIVATE",
+                    "actions": [
+                        {
+                            "type": "HEAL_LP",
+                            "target": "PLAYER",
+                            "amount": 300
+                        },
+                        {
+                            "type": "MOD_ATK",
+                            "target": "ALLY_MONSTER",
+                            "filter": {
+                                "element": "emotion"
+                            },
+                            "amount": 200,
+                            "duration": "END_OF_TURN"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "S04",
+            "kind": "spell",
+            "name": "冷笑フィールド",
+            "subtype": "normal",
+            "rarity": "R",
+            "artUrl": null,
+            "effectText": "相手フィールドの表向きモンスター1体を選択して発動できる。そのモンスターの攻撃力はターン終了時まで300下がる。",
+            "flavorText": "場の温度、こちらで下げますね。",
+            "effects": [
+                {
+                    "trigger": "ON_SPELL_ACTIVATE",
+                    "actions": [
+                        {
+                            "type": "MOD_ATK",
+                            "target": "ENEMY_FACEUP_MONSTER",
+                            "amount": -300,
+                            "duration": "END_OF_TURN"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "T01",
+            "kind": "trap",
+            "name": "その話は後で",
+            "subtype": "normal",
+            "rarity": "C",
+            "artUrl": null,
+            "effectText": "戦闘開始時に発動できる。その戦闘を無効にし、相手に200ダメージを与える。",
+            "flavorText": "今それ言う？ じゃない。",
+            "effects": [
+                {
+                    "trigger": "ON_BATTLE_START",
+                    "actions": [
+                        {
+                            "type": "NEGATE_BATTLE"
+                        },
+                        {
+                            "type": "DEAL_LP_DAMAGE",
+                            "target": "OPPONENT_LP",
+                            "amount": 200
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "T02",
+            "kind": "trap",
+            "name": "ソースは？",
+            "subtype": "normal",
+            "rarity": "SR",
+            "artUrl": null,
+            "effectText": "相手が魔法カードまたはモンスター効果を発動した時に発動できる。その発動を無効にし、そのカードを墓地へ送る。",
+            "flavorText": "根拠がないなら、発言は撤回で。",
+            "effects": [
+                {
+                    "trigger": "ON_OPP_ACTIVATE_SPELL_OR_EFFECT",
+                    "actions": [
+                        {
+                            "type": "NEGATE_ACTIVATION"
+                        },
+                        {
+                            "type": "SEND_SOURCE_TO_GRAVE"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
